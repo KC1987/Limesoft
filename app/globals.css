@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* White and lime green brand colors */
+  --primary: #32D74B; /* Lime green */
+  --primary-foreground: #FFFFFF;
+  --secondary: #00E676; /* Bright lime */
+  --secondary-foreground: #FFFFFF;
+  --accent: #76FF03; /* Light lime accent */
+  --accent-foreground: #000000;
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --muted: #F8F9FA;
+  --muted-foreground: #6B7280;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
+  --ring: #32D74B;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Dark mode theme */
+.dark {
+  --primary: #32D74B;
+  --primary-foreground: #000000;
+  --secondary: #00E676;
+  --secondary-foreground: #000000;
+  --accent: #76FF03;
+  --accent-foreground: #000000;
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
+  --muted: #1A1A1A;
+  --muted-foreground: #9CA3AF;
+  --border: #374151;
+  --input: #374151;
+  --ring: #32D74B;
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
 }
 
 body {
   background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  background: var(--background);
+  background-color: var(--background);
+  scroll-behavior: smooth;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient backgrounds */
+.gradient-mesh {
+  background: var(--background);
+  background-image: radial-gradient(circle at 20% 50%, rgba(50, 215, 75, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(0, 230, 118, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(118, 255, 3, 0.03) 0%, transparent 50%);
+}
+
+.dark .gradient-mesh {
+  background: var(--background);
+  background-image: radial-gradient(circle at 20% 50%, rgba(50, 215, 75, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(0, 230, 118, 0.08) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(118, 255, 3, 0.06) 0%, transparent 50%);
+}
+
+/* Parallax container */
+.parallax {
+  transform-style: preserve-3d;
+}
+
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }
